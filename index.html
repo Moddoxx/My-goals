@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#22c55e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>My Goals</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--accent:#22c55e;--accent-hover:#16a34a;--bg:#f5f7fa;--card:#fff;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0;--shadow:0 2px 12px rgba(0,0,0,.06);--radius:16px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+[data-color="green"]{--accent:#22c55e;--accent-hover:#16a34a}
+[data-color="blue"]{--accent:#3b82f6;--accent-hover:#2563eb}
+[data-color="purple"]{--accent:#a855f7;--accent-hover:#9333ea}
+[data-color="orange"]{--accent:#f97316;--accent-hover:#ea580c}
+[data-color="pink"]{--accent:#ec4899;--accent-hover:#db2777}
+body[data-theme="minimal"]{--bg:#f5f7fa;--card:#fff;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0;--radius:16px}
+body[data-theme="modern"]{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;--border:#334155;--shadow:0 2px 16px rgba(0,0,0,.4)}
+body[data-theme="minecraft"]{--bg:#3a2a1a;--card:#5a4632;--text:#f4e9d8;--text-muted:#c9b89b;--border:#7a5f42;--radius:6px;--font:"Courier New",monospace;--shadow:0 4px 0 rgba(0,0,0,.4)}
+body[data-theme="minecraft"] .card,body[data-theme="minecraft"] .btn-primary,body[data-theme="minecraft"] .btn-secondary{border:2px solid #2a1f14;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3),inset 2px 2px 0 rgba(255,255,255,.1)}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent}
+#app{max-width:720px;margin:0 auto;padding:0 16px 90px;padding-top:env(safe-area-inset-top)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;position:sticky;top:0;z-index:10;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px}.logo{font-size:28px}.topbar h1{font-size:22px;font-weight:800}
+.icon-btn{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;color:var(--text);transition:transform .15s}
+.icon-btn:active{transform:scale(.92)}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h2{font-size:16px;font-weight:700;margin-bottom:12px}
+.progress-header{display:flex;justify-content:space-between;align-items:baseline}.progress-header h2{margin-bottom:0}
+.pct{font-size:26px;font-weight:800;color:var(--accent)}
+.progress-bar{height:14px;background:var(--border);border-radius:999px;overflow:hidden;margin:14px 0 8px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-hover));border-radius:999px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.progress-msg{font-size:13px;color:var(--text-muted)}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-header h2{margin-bottom:0}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,transform .15s}
+.btn-primary:hover{background:var(--accent-hover)}.btn-primary:active{transform:scale(.95)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s}
+.btn-secondary:active{transform:scale(.95)}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.task-item{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;transition:opacity .2s;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.task-item.done{opacity:.55}.task-item.done .task-text{text-decoration:line-through;color:var(--text-muted)}
+.task-check{width:26px;height:26px;border-radius:8px;border:2px solid var(--accent);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:16px;color:var(--accent);transition:background .2s,transform .15s}
+.task-check:active{transform:scale(.85)}.task-item.done .task-check{background:var(--accent);color:#fff}
+.task-text{flex:1;font-size:15px;font-weight:500}
+.task-del{background:transparent;border:none;font-size:18px;cursor:pointer;color:var(--text-muted);padding:4px 8px;border-radius:8px;transition:color .2s,background .2s}
+.task-del:hover{color:#ef4444;background:rgba(239,68,68,.1)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 8px;text-align:center}
+.stat-value{display:block;font-size:22px;font-weight:800;color:var(--accent)}
+.stat-label{display:block;font-size:11px;color:var(--text-muted);margin-top:4px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{aspect-ratio:1;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted);transition:background .2s}
+.cal-day.done{background:var(--accent);color:#fff;font-weight:700}.cal-day.today{border:2px solid var(--accent)}
+.reminder-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.reminder-row label{font-size:14px;color:var(--text-muted)}
+input[type="time"]{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text);font-size:14px;font-family:inherit}
+.switch{position:relative;display:inline-block;width:48px;height:26px}.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;cursor:pointer;background:var(--border);border-radius:999px;transition:.3s}
+.slider:before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.switch input:checked+.slider{background:var(--accent)}.switch input:checked+.slider:before{transform:translateX(22px)}
+.hint{font-size:12px;color:var(--text-muted);margin-top:8px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--border);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:20;max-width:720px;margin:0 auto}
+.nav-btn{flex:1;background:transparent;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;color:var(--text-muted);cursor:pointer;padding:6px;border-radius:10px;transition:color .2s}
+.nav-btn span{font-size:10px;font-weight:600}.nav-btn.active{color:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;animation:fadeIn .2s}
+.modal.hidden{display:none}
+.modal-content{background:var(--card);border-radius:var(--radius);padding:22px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:popIn .25s cubic-bezier(.4,0,.2,1)}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-content h3{margin-bottom:14px;font-size:17px}
+.modal-content input[type="text"]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;font-family:inherit;margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.theme-options,.color-options{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.theme-option{flex:1;min-width:100px;padding:14px 10px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text);font-weight:600;font-size:13px;cursor:pointer;transition:transform .15s,border-color .2s}
+.theme-option:hover,.theme-option.active{border-color:var(--accent);transform:translateY(-2px)}
+.color-dot{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s,border-color .2s}
+.color-dot:hover,.color-dot.active{border-color:var(--text);transform:scale(1.1)}
+.hidden-section{display:none!important}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}.topbar h1{font-size:19px}.card{padding:16px}}
+</style>
+</head>
+<body data-theme="minimal" data-color="green">
+<div id="app">
+<header class="topbar">
+<div class="brand"><span class="logo">🎯</span><h1>My Goals</h1></div>
+<button id="themeBtn" class="icon-btn">🎨</button>
+</header>
+<main>
+<div id="tab-home">
+<section class="card">
+<div class="progress-header"><h2>Bugünkü İlerleme</h2><span id="progressPct" class="pct">0%</span></div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+<p id="progressMsg" class="progress-msg">Hadi başlayalım! 🚀</p>
+</section>
+<section class="card">
+<div class="section-header"><h2>Günlük Görevler</h2><button id="addTaskBtn" class="btn-primary">+ Ekle</button></div>
+<ul id="taskList" class="task-list"></ul>
+</section>
+<section class="card">
+<h2>Hatırlatma</h2>
+<div class="reminder-row"><label for="reminderTime">Çalışma saati:</label><input type="time" id="reminderTime" /></div>
+<div class="reminder-row"><label class="switch"><input type="checkbox" id="reminderToggle" /><span class="slider"></span></label><span>Günlük hatırlatma aktif</span></div>
+<button id="notifyBtn" class="btn-secondary">🔔 Bildirim İzni İste</button>
+<p id="notifyStatus" class="hint"></p>
+</section>
+</div>
+<div id="tab-stats" class="hidden-section">
+<section class="card">
+<h2>İstatistikler</h2>
+<div class="stats-grid">
+<div class="stat"><span class="stat-value" id="statDaily">0</span><span class="stat-label">Bugün</span></div>
+<div class="stat"><span class="stat-value" id="statWeekly">0</span><span class="stat-label">Bu Hafta</span></div>
+<div class="stat"><span class="stat-value" id="statStreak">0</span><span class="stat-label">Seri 🔥</span></div>
+<div class="stat"><span class="stat-value" id="statTotal">0</span><span class="stat-label">Toplam</span></div>
+</div>
+</section>
+<section class="card"><h2>Tamamlanan Günler</h2><div id="calendar" class="calendar"></div></section>
+<section class="card"><h2>Görev Geçmişi</h2><ul id="historyList" class="task-list"></ul></section>
+</div>
+<div id="tab-settings" class="hidden-section">
+<section class="card">
+<h2>Tema ve Renk</h2>
+<button id="openThemeBtn" class="btn-primary" style="width:100%">🎨 Tema / Renk Seç</button>
+</section>
+<section class="card">
+<h2>Veri Yönetimi</h2>
+<button id="exportBtn" class="btn-secondary" style="width:100%;margin-bottom:10px">📤 Verileri Dışa Aktar</button>
+<button id="resetBtn" class="btn-secondary" style="width:100%;color:#ef4444">🗑️ Tüm Verileri Sıfırla</button>
+</section>
+<section class="card"><h2>Hakkında</h2><p class="hint">My Goals v1.0 — Çevrimdışı çalışır, verilerin cihazında saklanır.</p></section>
+</div>
+</main>
+<nav class="bottom-nav">
+<button data-tab="home" class="nav-btn active">🏠<span>Ana</span></button>
+<button data-tab="stats" class="nav-btn">📊<span>İstatistik</span></button>
+<button data-tab="settings" class="nav-btn">⚙️<span>Ayarlar</span></button>
+</nav>
+</div>
+<div id="modal" class="modal hidden">
+<div class="modal-content">
+<h3>Yeni Görev</h3>
+<input type="text" id="taskInput" placeholder="Örn: 10 dk İngilizce" maxlength="80" />
+<div class="modal-actions">
+<button id="cancelBtn" class="btn-secondary">İptal</button>
+<button id="saveBtn" class="btn-primary">Kaydet</button>
+</div>
+</div>
+</div>
+<div id="themeModal" class="modal hidden">
+<div class="modal-content">
+<h3>Tema Seç</h3>
+<div class="theme-options">
+<button data-theme="minecraft" class="theme-option">⛏️ Minecraft</button>
+<button data-theme="minimal" class="theme-option">◻️ Minimal</button>
+<button data-theme="modern" class="theme-option">💻 Modern</button>
+</div>
+<h3>Renk Seç</h3>
+<div class="color-options">
+<button data-color="green" class="color-dot" style="background:#22c55e"></button>
+<button data-color="blue" class="color-dot" style="background:#3b82f6"></button>
+<button data-color="purple" class="color-dot" style="background:#a855f7"></button>
+<button data-color="orange" class="color-dot" style="background:#f97316"></button>
+<button data-color="pink" class="color-dot" style="background:#ec4899"></button>
+</div>
+<div class="modal-actions"><button id="closeThemeBtn" class="btn-primary">Kapat</button></div>
+</div>
+</div>
+<script>
+const STORAGE_KEY="mygoals_v1";
+const DEFAULT_TASKS=["5 dakika İngilizce","5 dakika Python","İngilizce konuşma pratiği","Yarın için küçük bir hedef belirle"];
+let state=loadState();
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function loadState(){
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)return JSON.parse(raw)}catch(e){}
+const s={theme:"minimal",color:"green",tasks:DEFAULT_TASKS.map((t,i)=>({id:Date.now()+i,text:t,done:false})),history:{},reminder:{time:"20:00",enabled:false},lastResetDate:todayKey()};
+saveState(s);return s;
+}
+function saveState(s=state){localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}
+function checkDayChange(){
+const today=todayKey();
+if(state.lastResetDate!==today){
+const prev=state.lastResetDate;
+const done=state.tasks.filter(t=>t.done).length;
+state.history[prev]={done,total:state.tasks.length,tasks:JSON.parse(JSON.stringify(state.tasks))};
+state.tasks=state.tasks.map(t=>({...t,done:false}));
+state.lastResetDate=today;saveState();
+}
+}
+function applyTheme(){
+document.body.dataset.theme=state.theme;
+document.body.dataset.color=state.color;
+}
+function setTheme(t){state.theme=t;saveState();applyTheme();updateThemeModal()}
+function setColor(c){state.color=c;saveState();applyTheme();updateThemeModal()}
+function updateThemeModal(){
+document.querySelectorAll(".theme-option").forEach(b=>b.classList.toggle("active",b.dataset.theme===state.theme));
+document.querySelectorAll(".color-dot").forEach(b=>b.classList.toggle("active",b.dataset.color===state.color));
+}
+function renderTasks(){
+const list=document.getElementById("taskList");list.innerHTML="";
+if(state.tasks.length===0){list.innerHTML='<li style="text-align:center;color:var(--text-muted);padding:20px">Henüz görev yok. + Ekle ile başla!</li>'}
+state.tasks.forEach(t=>{
+const li=document.createElement("li");
+li.className="task-item"+(t.done?" done":"");
+li.innerHTML=`<button class="task-check">${t.done?"✓":""}</button><span class="task-text">${escapeHtml(t.text)}</span><button class="task-del">✕</button>`;
+li.querySelector(".task-check").addEventListener("click",()=>toggleTask(t.id));
+li.querySelector(".task-del").addEventListener("click",()=>deleteTask(t.id));
+list.appendChild(li);
+});
+updateProgress();renderStats();
+}
+function toggleTask(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;saveState();renderTasks()}
+function deleteTask(id){state.tasks=state.tasks.filter(x=>x.id!==id);saveState();renderTasks()}
+function addTask(text){text=text.trim();if(!text)return;state.tasks.push({id:Date.now(),text,done:false});saveState();renderTasks()}
+function updateProgress(){
+const total=state.tasks.length;
+const done=state.tasks.filter(t=>t.done).length;
+const pct=total?Math.round((done/total)*100):0;
+document.getElementById("progressPct").textContent=pct+"%";
+document.getElementById("progressFill").style.width=pct+"%";
+const msg=document.getElementById("progressMsg");
+if(pct===0)msg.textContent="Hadi başlayalım! 🚀";
+else if(pct<50)msg.textContent="Güzel başlangıç! Devam et 💪";
+else if(pct<100)msg.textContent="Yarıyı geçtin, harika! 🔥";
+else msg.textContent="Tebrikler! Bugünü tamamladın 🎉";
+}
+function getWeekKeys(){const keys=[];const d=new Date();for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);keys.push(x.toISOString().slice(0,10))}return keys}
+function renderStats(){
+const today=todayKey();
+const todayDone=state.tasks.filter(t=>t.done).length;
+const week=getWeekKeys();
+let weeklyDone=todayDone;
+week.forEach(k=>{if(k===today)return;if(state.history[k])weeklyDone+=state.history[k].done});
+let streak=0;
+const allDays=new Set(Object.keys(state.history).filter(k=>state.history[k].done>0));
+if(todayDone>0)allDays.add(today);
+let cur=new Date();
+while(allDays.has(cur.toISOString().slice(0,10))){streak++;cur.setDate(cur.getDate()-1)}
+let totalDone=todayDone;
+Object.values(state.history).forEach(h=>totalDone+=h.done);
+document.getElementById("statDaily").textContent=todayDone;
+document.getElementById("statWeekly").textContent=weeklyDone;
+document.getElementById("statStreak").textContent=streak;
+document.getElementById("statTotal").textContent=totalDone;
+}
+function renderCalendar(){
+const cal=document.getElementById("calendar");cal.innerHTML="";
+const today=todayKey();
+for(let i=34;i>=0;i--){
+const d=new Date();d.setDate(d.getDate()-i);
+const key=d.toISOString().slice(0,10);
+const dayEl=document.createElement("div");
+const isDone=(key===today&&state.tasks.some(t=>t.done))||(state.history[key]&&state.history[key].done>0);
+dayEl.className="cal-day"+(isDone?" done":"")+(key===today?" today":"");
+dayEl.textContent=d.getDate();
+cal.appendChild(dayEl);
+}
+}
+function renderHistory(){
+const list=document.getElementById("historyList");list.innerHTML="";
+const keys=Object.keys(state.history).sort().reverse();
+if(keys.length===0){list.innerHTML='<li style="text-align:center;color:var(--text-muted);padding:20px">Henüz geçmiş yok.</li>';return}
+keys.slice(0,10).forEach(k=>{
+const h=state.history[k];
+const li=document.createElement("li");
+li.className="task-item";
+li.innerHTML=`<span class="task-text">📅 ${k} — ${h.done}/${h.total} görev</span>`;
+list.appendChild(li);
+});
+}
+function updateReminderUI(){
+document.getElementById("reminderTime").value=state.reminder.time;
+document.getElementById("reminderToggle").checked=state.reminder.enabled;
+const st=document.getElementById("notifyStatus");
+if(!("Notification" in window))st.textContent="Bu tarayıcı bildirimi desteklemiyor.";
+else if(Notification.permission==="granted")st.textContent="✅ Bildirim izni verildi.";
+else if(Notification.permission==="denied")st.textContent="❌ Bildirim izni reddedildi.";
+else st.textContent="Bildirim izni henüz verilmedi.";
+}
+let reminderTimer=null;
+function scheduleReminder(){
+if(reminderTimer)clearTimeout(reminderTimer);
+if(!state.reminder.enabled)return;
+if(!("Notification" in window)||Notification.permission!=="granted")return;
+const [h,m]=state.reminder.time.split(":").map(Number);
+const now=new Date();const next=new Date();
+next.setHours(h,m,0,0);
+if(next<=now)next.setDate(next.getDate()+1);
+const diff=next-now;
+reminderTimer=setTimeout(()=>{
+new Notification("My Goals 🎯",{body:"Günlük çalışma zamanı! Görevlerine göz at."});
+scheduleReminder();
+},diff);
+}
+function openModal(id){document.getElementById(id).classList.remove("hidden")}
+function closeModal(id){document.getElementById(id).classList.add("hidden")}
+function showTab(tab){
+["home","stats","settings"].forEach(t=>{document.getElementById("tab-"+t).classList.toggle("hidden-section",t!==tab)});
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+if(tab==="stats"){renderStats();renderCalendar();renderHistory()}
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("addTaskBtn").addEventListener("click",()=>{document.getElementById("taskInput").value="";openModal("modal");setTimeout(()=>document.getElementById("taskInput").focus(),100)});
+document.getElementById("cancelBtn").addEventListener("click",()=>closeModal("modal"));
+document.getElementById("saveBtn").addEventListener("click",()=>{const v=document.getElementById("taskInput").value;if(!v.trim())return;addTask(v);closeModal("modal")});
+document.getElementById("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("saveBtn").click()});
+document.getElementById("themeBtn").addEventListener("click",()=>{updateThemeModal();openModal("themeModal")});
+document.getElementById("openThemeBtn").addEventListener("click",()=>{updateThemeModal();openModal("themeModal")});
+document.getElementById("closeThemeBtn").addEventListener("click",()=>closeModal("themeModal"));
+document.querySelectorAll(".theme-option").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.theme)));
+document.querySelectorAll(".color-dot").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+document.getElementById("reminderTime").addEventListener("change",e=>{state.reminder.time=e.target.value;saveState();scheduleReminder()});
+document.getElementById("reminderToggle").addEventListener("change",e=>{state.reminder.enabled=e.target.checked;saveState();scheduleReminder()});
+document.getElementById("notifyBtn").addEventListener("click",()=>{
+if(!("Notification" in window)){alert("Bu tarayıcı bildirim desteklemiyor.");return}
+Notification.requestPermission().then(()=>{updateReminderUI();scheduleReminder()});
+});
+document.getElementById("exportBtn").addEventListener("click",()=>{
+const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="my-goals-backup.json";a.click();
+URL.revokeObjectURL(url);
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+if(confirm("Tüm veriler silinecek. Emin misin?")){localStorage.removeItem(STORAGE_KEY);location.reload()}
+});
+function init(){
+checkDayChange();applyTheme();renderTasks();renderStats();renderCalendar();renderHistory();updateReminderUI();scheduleReminder();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW:",e))}
+}
+init();
+setInterval(()=>{const before=state.lastResetDate;checkDayChange();if(state.lastResetDate!==before){renderTasks();renderStats();renderCalendar()}},60000);
+</script>
+</body>
+</html>

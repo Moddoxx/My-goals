@@ -6,7 +6,7 @@
   "orientation": "any",
   "scope": "/",
   "short_name": "My Goals",
-  "start_url": "/",
+  "start_url": "ttps://moddoxx.github.io/My-goals",
   "theme_color": "#f5f7fa",
   "icons": [
     {
@@ -20,7 +20,5 @@
       "is256x256": false,
       "is192x192": false
     }
-  ],
-  "id": "Günlük çalışma ve hedef takibi",
-  "description": "Günlük çalışma ve hedef takibi"
+  ]
 }
